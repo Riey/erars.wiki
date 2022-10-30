@@ -8,7 +8,6 @@ Normally, you'll face this type from erars family.
 
 ```rust
 pub struct ConsoleSerde<'a> {
-    pub current_req: Option<&'a InputRequest>,
     pub rebuild: bool,
     pub bg_color: Color,
     pub hl_color: Color,
@@ -17,10 +16,6 @@ pub struct ConsoleSerde<'a> {
     pub lines: Vec<ConsoleLine>,
 }
 ```
-
-If `current_req` is `None`(or null in JS), it means REDRAW has called just redraw and call `run` again.
-
-Otherwise, erars is under `Input` phase you must provide user input.
 
 `last_line` is lastest line of `VirtualConsole` you should treat this as temporary value because it can easily modified without notice.
 
